@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monte Carlo Risk Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="panel">
+    <header>
+      <h1>Monte Carlo Risk Studio</h1>
+      <p>Portfolio path simulation with percentile outcomes and downside probability.</p>
+    </header>
+
+    <section class="controls">
+      <label>Initial Capital ($)
+        <input id="initial" type="number" min="1000" step="500" value="25000" />
+      </label>
+
+      <label>Annual Contribution ($)
+        <input id="contrib" type="number" min="0" step="500" value="6000" />
+      </label>
+
+      <label>Expected Return (%/yr)
+        <input id="mu" type="number" step="0.1" value="8.5" />
+      </label>
+
+      <label>Volatility (%/yr)
+        <input id="sigma" type="number" step="0.1" value="16.0" />
+      </label>
+
+      <label>Years
+        <input id="years" type="number" min="1" max="50" value="20" />
+      </label>
+
+      <label>Simulations
+        <input id="sims" type="number" min="200" max="15000" step="100" value="4000" />
+      </label>
+
+      <button id="run">Run Simulation</button>
+    </section>
+
+    <section class="stats">
+      <article><h2>P10 Final</h2><p id="p10">--</p></article>
+      <article><h2>P50 Final</h2><p id="p50">--</p></article>
+      <article><h2>P90 Final</h2><p id="p90">--</p></article>
+      <article><h2>Pr(Ending Below Contributions)</h2><p id="lossProb">--</p></article>
+    </section>
+
+    <canvas id="paths" width="1100" height="500" aria-label="Simulation paths"></canvas>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
