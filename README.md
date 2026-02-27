@@ -17,3 +17,5 @@ Demonstrates:
 - Probabilistic simulation and percentile analysis
 - Financial UX for decision support
 - Data visualization without external dependencies
+
+Review burst seed PR (2026-02-27).
